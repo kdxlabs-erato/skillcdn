@@ -8,9 +8,35 @@
 
 /* The head: a badge, a question, and one paragraph, centred. */
 .head {
+  position: relative;
   max-width: var(--width-prose);
   margin-inline: auto;
   text-align: center;
+}
+
+/* Two planets of the scene adrift beside the question, where the front page's first screen has
+   its own: the large one up and out to the left, the small one lower on the right. */
+.head > .drift {
+  position: absolute;
+  width: var(--drift);
+  height: var(--drift);
+  pointer-events: none;
+}
+
+.driftA {
+  --drift: 4.5rem;
+  top: calc(-1 * var(--space-4));
+  right: calc(100% + var(--space-8));
+}
+
+.driftB {
+  --drift: 2.5rem;
+  top: 55%;
+  left: calc(100% + var(--space-8));
+}
+
+.title > span {
+  color: var(--color-accent);
 }
 
 .kicker {
@@ -363,49 +389,62 @@
   text-wrap: pretty;
 }
 
+/* Other jobs to hand over, found in the packs: under the list of the first step, where the way in
+   without an install stands under the second's, so that nothing comes between two steps. */
 .search {
   display: grid;
   gap: var(--space-3);
-  max-width: var(--width-prose);
-  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
 }
 
-/* The last word: where to turn when a step stops. */
+/* The last word: where to turn when a step stops, set as the front page ends, the brand's symbol
+   over one line and the ways on, centred. */
 .stuck {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-5) var(--space-6);
-  margin-top: var(--space-9);
-  padding: var(--space-6);
+  max-width: var(--width-prose);
+  margin: var(--space-10) auto 0;
+  text-align: center;
 }
 
-.stuckFace {
-  width: var(--rail-face);
-  height: var(--rail-face);
+.stuckSymbol {
+  display: block;
+  width: var(--brand-large);
+  height: var(--brand-large);
+  margin: 0 auto var(--space-6);
 }
 
 .stuck h2 {
-  font-size: var(--text-xl);
+  font-size: var(--text-display-sm);
   letter-spacing: var(--tracking-display);
 }
 
 .stuck p {
   color: var(--color-text-muted);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .stuck h2 + p {
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
 }
 
 .stuckLinks {
-  display: grid;
-  gap: var(--space-2);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-5);
   font-size: var(--text-sm);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .head > .drift > span {
+    animation: start-bob 7s ease-in-out infinite alternate;
+  }
+
+  .head > .driftB > span {
+    animation-delay: -3s;
+  }
+
   .map .stopFace > span {
     animation: start-bob 5s ease-in-out infinite alternate;
   }
@@ -451,10 +490,32 @@
   }
 }
 
+/* Where there is no room beside the question, the planets stand in its upper corners, smaller. */
+@media (max-width: 64rem) {
+  .driftA {
+    --drift: 2.75rem;
+    top: calc(-1 * var(--space-5));
+    right: auto;
+    left: 0;
+  }
+
+  .driftB {
+    --drift: 1.75rem;
+    top: calc(-1 * var(--space-3));
+    left: auto;
+    right: 0;
+  }
+}
+
 @media (max-width: 52rem) {
   .page {
     --steps-gap: var(--space-8);
     padding-block: var(--space-7) var(--space-8);
+  }
+
+  /* As the front page's last line is on a narrow screen. */
+  .stuck h2 {
+    font-size: var(--text-2xl);
   }
 
   .map ol {
@@ -464,17 +525,6 @@
 
   .map li::after {
     display: none;
-  }
-
-  .stuck {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .stuckLinks {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2) var(--space-5);
   }
 }
 
@@ -579,14 +629,5 @@
   /* As a message on a phone is: not across the whole screen. */
   .bubble {
     max-width: 85%;
-  }
-
-  .stuck {
-    grid-template-columns: minmax(0, 1fr);
-    padding: var(--space-5);
-  }
-
-  .stuckLinks {
-    grid-column: auto;
   }
 }

@@ -2,7 +2,8 @@ import type { StartMessages } from "./start-en.js";
 
 export const startKo: StartMessages = {
   kicker: "시작 가이드",
-  title: "어디서부터 시작할까요?",
+  title: "어디서부터",
+  titleAccent: "시작할까요?",
   lead: "스킬 하나만 써 봐도 좋고, AI 팀까지 가도 좋습니다. 단계마다 준비물을 확인하고 문장 하나를 AI에 건네세요. 나머지는 AI가 안내합니다.",
   map: "단계 한눈에 보기",
   step: (number: number) => `${number}단계`,

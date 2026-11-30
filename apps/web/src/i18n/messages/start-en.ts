@@ -24,7 +24,9 @@ export interface StartStepWords {
  */
 export const startEn = {
   kicker: "Getting started",
-  title: "Where would you like to start?",
+  /** The question of the head, and its last words, set in the accent as the front page does. */
+  title: "Where would you like",
+  titleAccent: "to start?",
   lead: "Try a single skill, or go all the way to an AI team. Each step says what to have ready and gives you one sentence for your AI; your AI walks you through the rest.",
   /** The name of the row of steps at the top, for assistive technology. */
   map: "The steps at a glance",

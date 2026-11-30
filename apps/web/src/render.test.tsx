@@ -528,6 +528,7 @@ describe("prerendered pages", () => {
       expect(start.head).toContain(`<title data-head="">${t.meta.start.title}</title>`);
       expect(start.head).toContain("index,follow");
       expect(start.body).toContain(t.start.title);
+      expect(start.body).toContain(`<span>${t.start.titleAccent}</span>`);
       // Every way in the order the router names them, at a glance at the top, each a link to its
       // step below, and then one by one: what it takes, the sentence to copy and what comes of it.
       let last = start.body.indexOf(`href="#${START_STEPS[START_STEPS.length - 1]}"`);

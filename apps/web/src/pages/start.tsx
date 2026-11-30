@@ -2,6 +2,7 @@ import { REFERENCE_REPOSITORY_ADDRESS } from "@skillcdn/core";
 import { type ReactNode, useEffect } from "react";
 import { track } from "../analytics.js";
 import { PlanetShapes } from "../components/agents-planet.js";
+import { BrandSymbol } from "../components/brand.js";
 import { CodeBlock, CopyButton } from "../components/code-block.js";
 import { clientConfiguration } from "../components/connect-clients.js";
 import glass from "../components/glass.module.css";
@@ -21,8 +22,9 @@ const CONSOLE_SERVER_NAME = "skillcdn-console";
 /** The coding agents the second step names a command for; the pack's page has every app. */
 const AGENTS = ["claudeCode", "codex"] as const;
 
-/** The face of the last word, which sends the reader to their AI: an AI's own. */
-const STUCK: Look = [[3, "ocean"]];
+/** The planets adrift beside the question: the two of the front page's first screen. */
+const DRIFT_A: Look = [[0, "violet"]];
+const DRIFT_B: Look = [[3, "ocean"]];
 
 /** The marks of the moves of a step: what to connect, what to say, and what comes then. */
 function MoveIcon(props: { readonly kind: "connect" | "say" | "next" }) {
@@ -207,7 +209,7 @@ export function StartPage(props: { readonly origin: string }) {
             id={id}
             number={number}
             words={words}
-            after={
+            aside={
               features.search && (
                 <div className={styles.search}>
                   <h3 className={styles.label}>{copy.search}</h3>
@@ -285,8 +287,14 @@ export function StartPage(props: { readonly origin: string }) {
       <StartShapes />
       <Container className={styles.page}>
         <header className={styles.head}>
+          {/* Two of the scene's planets adrift beside the question, as on the front page's first
+              screen, so that the page is seen to be of the same site. */}
+          <Face look={DRIFT_A} className={cx(styles.drift, styles.driftA)} />
+          <Face look={DRIFT_B} className={cx(styles.drift, styles.driftB)} />
           <p className={styles.kicker}>{copy.kicker}</p>
-          <h1 className={styles.title}>{copy.title}</h1>
+          <h1 className={styles.title}>
+            {copy.title} <span>{copy.titleAccent}</span>
+          </h1>
           <p className={styles.lead}>{copy.lead}</p>
         </header>
         {steps.length > 1 && (
@@ -306,12 +314,11 @@ export function StartPage(props: { readonly origin: string }) {
           </nav>
         )}
         <ol className={styles.steps}>{steps.map((id, index) => step(id, index + 1))}</ol>
-        <aside className={cx(glass.pane, styles.stuck)}>
-          <Face look={STUCK} className={styles.stuckFace} />
-          <div>
-            <h2>{copy.stuck.title}</h2>
-            <p>{copy.stuck.body}</p>
-          </div>
+        {/* The last word, set as the front page ends: the brand's symbol over one line, centred. */}
+        <aside className={styles.stuck}>
+          <BrandSymbol className={styles.stuckSymbol} />
+          <h2>{copy.stuck.title}</h2>
+          <p>{copy.stuck.body}</p>
           <p className={styles.stuckLinks}>
             <Link href={PATHS.docs}>
               {copy.stuck.docs}
