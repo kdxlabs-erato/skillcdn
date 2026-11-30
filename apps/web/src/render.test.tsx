@@ -560,8 +560,11 @@ describe("prerendered pages", () => {
       // An agent account is an employee here as on the front page, and nothing is styled inline.
       expect(start.body).not.toMatch(/에이전트 계정|agent account/i);
       expect(start.body).not.toContain(' style="');
-      // The front page's ways to start are the same ones, by their number.
+      // The front page's ways to start are the same ones, by their number and by their names.
       expect(t.landing.steps.items).toHaveLength(START_STEPS.length);
+      expect(t.landing.steps.items.map((item) => item.title)).toEqual(
+        START_STEPS.map((id) => t.start.steps[id].title),
+      );
     }
   });
 

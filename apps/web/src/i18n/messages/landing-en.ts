@@ -427,11 +427,11 @@ export const landingEn = {
         body: "Bring a console up on your computer. Your AI takes the tasks on its board, reports and asks.",
       },
       {
-        title: "Hire an AI employee",
+        title: "Hire your first AI employee",
         body: "Bring in an AI employee that signs in with an account of its own and works by itself.",
       },
       {
-        title: "Grow into a team",
+        title: "Grow into your team’s console",
         body: "On a console at your organization’s own address, people and AI employees work one board.",
       },
     ],
