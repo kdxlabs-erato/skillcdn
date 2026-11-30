@@ -18,13 +18,14 @@ import glass from "../components/glass.module.css";
 import { OrganizationsStrip } from "../components/organizations-strip.js";
 import { SearchForm } from "../components/search-form.js";
 import { ShowcaseGrid } from "../components/showcase-card.js";
+import { Face, STEP_FACES, StartShapes } from "../components/start-faces.js";
 import { ArrowIcon, Container, cx, ExternalIcon, VerifiedMark } from "../components/ui.js";
 import { useCloudDrag } from "../components/use-cloud-drag.js";
 import { AUTHORS_GUIDE_SLUG } from "../docs/catalog.js";
 import { useFeatures } from "../features.js";
 import { useI18n } from "../i18n/index.js";
 import { Link } from "../navigation.js";
-import { docsHref, PATHS, startHref } from "../router.js";
+import { docsHref, PATHS, START_STEPS, startHref } from "../router.js";
 import { applyHead, buildHead } from "../seo/head.js";
 import { showcaseEntries, showcaseOrganizations } from "../showcase.js";
 import { CONSOLE_PACK_ADDRESS, hostOf, LINKS } from "../site.js";
@@ -501,16 +502,26 @@ export function LandingPage(props: { readonly origin: string }) {
           <Twinkle at="steps" />
           <Container>
             <SectionHead kicker={copy.steps.eyebrow} title={copy.steps.title} />
+            <StartShapes />
             <ol className={styles.timeline} ref={stepsRef}>
-              {copy.steps.items.map((step, index) => (
-                <li key={step.title}>
-                  <span className={styles.stepNumber} aria-hidden="true">
-                    {index + 1}
-                  </span>
-                  <h3>{step.title}</h3>
-                  <p>{step.body}</p>
-                </li>
-              ))}
+              {copy.steps.items.map((step, index) => {
+                // The start page shows each way with the same face, so one leads into the other.
+                const id = START_STEPS[index];
+                return (
+                  <li key={step.title}>
+                    <span className={styles.stepNumber} aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    {id !== undefined && (
+                      <div className={styles.stepFace}>
+                        <Face look={STEP_FACES[id]} className={styles.stepFaceArt} />
+                      </div>
+                    )}
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </li>
+                );
+              })}
             </ol>
             {/* What each takes, and what to tell an AI, is the start page's (ADR-0129). */}
             <div className={cx(styles.actions, styles.stepsMore, glass.reveal)}>

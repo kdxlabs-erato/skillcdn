@@ -1,0 +1,107 @@
+/* The faces of the ways to start, shared by the start page and the front page's steps. */
+
+/* A face: a drawing of the start page's own, one planet of the scene, or three together for a
+   team, on a light of its own tone.
+   The bob is on the HTML element that holds a planet, never on its drawing, so that it stays on
+   the compositor (README, Gotchas). */
+.face {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: none;
+}
+
+.face::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -35%;
+  border-radius: var(--radius-full);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--halo) 38%, transparent),
+    color-mix(in srgb, var(--halo) 10%, transparent) 60%,
+    transparent
+  );
+}
+
+.face > span {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* The start page's own drawings: where they are defined, and where one is shown. */
+.shapes {
+  position: absolute;
+}
+
+.drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The sentence sent, in the colours of the sentences of the page (`.bubble`). */
+.sentFrom {
+  stop-color: var(--color-accent-solid);
+}
+
+.sentTo {
+  stop-color: color-mix(in srgb, var(--color-accent-solid) 62%, var(--agents-violet-3));
+}
+
+.faint {
+  opacity: 0.5;
+}
+
+/* The spark of the front page's scene, with its light. A length in a drawing is in the drawing's
+   own units, a hundredth of the face. */
+.spark {
+  fill: var(--agents-butter-0);
+  filter: drop-shadow(0 0 var(--space-1) var(--agents-butter-1));
+}
+
+/* The card in hand and the hand, lifted off the page as the board's are; where it stood, pale. */
+.place {
+  fill: var(--console-sheet-hover);
+  opacity: 0.22;
+}
+
+.carried,
+.hand {
+  filter: var(--console-hand-shadow);
+}
+
+.hand {
+  fill: var(--console-hand-fill);
+}
+
+.crowd > span:nth-child(1) {
+  inset: 14% 30% 14% -6%;
+}
+
+.crowd > span:nth-child(2) {
+  inset: -6% -4% 52% 50%;
+}
+
+.crowd > span:nth-child(3) {
+  inset: 50% -6% -8% 48%;
+}
+
+.halo-skill {
+  --halo: var(--agents-violet-3);
+}
+
+.halo-board {
+  --halo: var(--color-accent-solid);
+}
+
+.halo-ocean {
+  --halo: var(--agents-ocean-2);
+}
+
+.halo-violet {
+  --halo: var(--agents-violet-2);
+}

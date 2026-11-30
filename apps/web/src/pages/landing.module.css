@@ -405,6 +405,16 @@
   line-height: 1;
 }
 
+/* The face of each way, the start page's own, so that the two pages show the same steps. */
+.stepFace {
+  margin-block: var(--space-2) var(--space-1);
+}
+
+.stepFaceArt {
+  width: var(--step-face);
+  height: var(--step-face);
+}
+
 .timeline h3 {
   font-size: var(--text-xl);
 }
@@ -999,7 +1009,8 @@
     align-self: center;
   }
 
-  .timeline p {
+  .timeline p,
+  .stepFace {
     grid-column: 2;
   }
 

@@ -563,6 +563,8 @@
     radial-gradient(circle at 58% 6%, #ffffff 0 0.8px, transparent 1.4px);
   /* The numbers of the steps, and the ring they stand in. */
   --step-number: 2.75rem;
+  /* The face of a step on the front page, the start page's own drawn smaller. */
+  --step-face: 4rem;
   /* The light behind the builders' panel, in the accent, as big as the panel's corner. */
   --builders-glow: radial-gradient(
     closest-side,
