@@ -104,11 +104,6 @@
   color: var(--color-text);
   text-align: center;
   text-decoration: none;
-  transition: background var(--transition);
-}
-
-.stop:hover {
-  background: var(--color-glass-hover);
 }
 
 .stop:focus-visible {
@@ -136,6 +131,13 @@
 .stopTitle {
   font-weight: var(--weight-bold);
   text-wrap: balance;
+  transition: color var(--transition);
+}
+
+/* A way under the pointer shows it by its face rising and its name lit, with no box behind it:
+   the four stand on the page's own ground. */
+.stop:hover .stopTitle {
+  color: var(--color-accent);
 }
 
 .stopWhere {
