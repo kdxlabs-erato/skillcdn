@@ -7,6 +7,7 @@
    comes up past it from the page's ground (layout.module.css). */
 .hero {
   --hero-top: var(--space-9);
+  --hero-half: 8.5rem;
   position: relative;
   padding-block: var(--hero-top) var(--space-8);
   text-align: center;
@@ -294,41 +295,120 @@
   padding-inline: var(--space-5);
 }
 
-/* How the first screen comes in: the promise alone first, in the middle of the screen under the
-   header, then up to its place as the scene comes up from under the screen after it, playing as
-   it comes (`useScore`). How far the promise stands from its place is the
-   middle of the screen less where it is and half its own height, a percentage of a translation
-   being one of the element's own size; never upward, on a screen too short for it. Both wait,
-   unseen, while the page waits for the visitor's language (base.css). */
+/* The planets and stars of the first screen, on a sky of their own as large as the hero, so that
+   they come in with the promise as one. */
+.sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* How the first screen comes in: out of nothing, the promise a line at a time, in the middle of
+   the screen under the header, the planets around it; then the promise and its planets go up to
+   their places as the scene comes up from under the screen after them, playing as it comes
+   (`useScore`). How far the promise stands from its place is the middle of the screen less where
+   it is and half its own height, a percentage of a translation being one of the element's own
+   size; the sky, as large as the hero, goes as far less about half the promise's height
+   (`--hero-half`), so the planets keep to it. Never upward, on a screen too short for it. All of
+   it waits, unseen, while the page waits for the visitor's language (base.css). */
 @media (prefers-reduced-motion: no-preference) {
   .arrive {
     --drop: max(0px, calc((100svh - var(--header-height)) / 2 - var(--hero-top) - 50%));
-    animation: hero-arrive 1.8s both;
+    animation: hero-arrive 2.55s both;
+  }
+
+  .arrive .eyebrow,
+  .arrive .title,
+  .arrive .title > span,
+  .arrive .lead {
+    animation: hero-appear 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--appear) both;
+  }
+
+  .arrive .eyebrow {
+    --appear: 0.2s;
+  }
+
+  .arrive .title {
+    --appear: 0.35s;
+  }
+
+  .arrive .title > span {
+    --appear: 0.55s;
+  }
+
+  .arrive .lead {
+    --appear: 0.75s;
+  }
+
+  .skyArrive {
+    --drop: max(
+      0px,
+      calc((100svh - var(--header-height)) / 2 - var(--hero-top) - var(--hero-half))
+    );
+    animation: hero-sky 2.55s both;
   }
 
   .rise {
-    animation: hero-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
+    animation: hero-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
   }
 
   html[data-language-pending] .arrive,
+  html[data-language-pending] .arrive .eyebrow,
+  html[data-language-pending] .arrive .title,
+  html[data-language-pending] .arrive .title > span,
+  html[data-language-pending] .arrive .lead,
+  html[data-language-pending] .skyArrive,
   html[data-language-pending] .rise {
     animation-play-state: paused;
   }
 }
 
+/* The promise stays in the middle while its lines come, then goes up. */
 @keyframes hero-arrive {
-  0% {
+  from {
+    translate: 0 var(--drop);
+  }
+
+  66.7% {
+    translate: 0 var(--drop);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+/* A line comes out of nothing: out of a blur, a little from under where it stands. */
+@keyframes hero-appear {
+  from {
     opacity: 0;
-    translate: 0 calc(var(--drop) + var(--space-4));
+    translate: 0 0.5em;
+    filter: blur(0.35em);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+    filter: none;
+  }
+}
+
+/* The planets come in a little after the first lines, from a little lower, and go up with them. */
+@keyframes hero-sky {
+  0%,
+  12% {
+    opacity: 0;
+    translate: 0 calc(var(--drop) + var(--space-8));
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  30% {
+  52% {
     opacity: 1;
     translate: 0 var(--drop);
   }
 
-  50% {
+  66.7% {
     translate: 0 var(--drop);
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -1080,6 +1160,7 @@
 @media (max-width: 40rem) {
   .hero {
     --hero-top: var(--space-7);
+    --hero-half: 6.75rem;
     padding-block: var(--hero-top) var(--space-5);
   }
 

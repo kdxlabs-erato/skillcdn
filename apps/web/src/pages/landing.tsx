@@ -341,10 +341,13 @@ export function LandingPage(props: { readonly origin: string }) {
     <div className={styles.page}>
       <PlanetShapes />
       <section className={styles.hero}>
-        <Floater at="heroA" />
-        <Floater at="heroB" />
-        <Twinkle at="heroA" />
-        <Twinkle at="heroB" />
+        {/* The planets and stars of the first screen, which come in with the promise. */}
+        <div className={cx(styles.sky, shows("agents") && styles.skyArrive)}>
+          <Floater at="heroA" />
+          <Floater at="heroB" />
+          <Twinkle at="heroA" />
+          <Twinkle at="heroB" />
+        </div>
         {/* Where the scene follows, the promise comes in alone first and makes room for it. */}
         <Container className={cx(shows("agents") && styles.arrive)}>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
