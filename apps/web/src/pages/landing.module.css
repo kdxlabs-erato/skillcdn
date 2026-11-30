@@ -303,18 +303,22 @@
   pointer-events: none;
 }
 
-/* How the first screen comes in: out of nothing, the promise a line at a time, in the middle of
-   the screen under the header, the planets around it; then the promise and its planets go up to
-   their places as the scene comes up from under the screen after them, playing as it comes
-   (`useScore`). How far the promise stands from its place is the middle of the screen less where
-   it is and half its own height, a percentage of a translation being one of the element's own
-   size; the sky, as large as the hero, goes as far less about half the promise's height
-   (`--hero-half`), so the planets keep to it. Never upward, on a screen too short for it. All of
-   it waits, unseen, while the page waits for the visitor's language (base.css). */
+/* How the first screen comes in. The planets first, together in the middle of the screen; they
+   part to either side, to their places around the middle, and where they were the promise comes
+   out of nothing a line at a time; then the promise and its planets go up to their places as the
+   scene comes up from under the screen after them, playing as it comes (`useScore`).
+   How far the promise stands from its place is the middle of the screen under the header less
+   where it is and half its own height, a percentage of a translation being one of the element's
+   own size; the sky, as large as the hero, goes as far less about half the promise's height
+   (`--hero-half`), so the planets keep to it. Never upward, on a screen too short for it. A
+   planet parts from the middle across, on `transform`, since its place is on `translate` and its
+   own drift on the elements inside it: how far is the middle less where it stands, in widths of
+   the screen, as its place says (`.floater-heroA` and `.floater-heroB`). All of it waits, unseen,
+   while the page waits for the visitor's language (base.css). */
 @media (prefers-reduced-motion: no-preference) {
   .arrive {
     --drop: max(0px, calc((100svh - var(--header-height)) / 2 - var(--hero-top) - 50%));
-    animation: hero-arrive 2.55s both;
+    animation: hero-arrive 3s both;
   }
 
   .arrive .eyebrow,
@@ -325,19 +329,19 @@
   }
 
   .arrive .eyebrow {
-    --appear: 0.2s;
+    --appear: 0.75s;
   }
 
   .arrive .title {
-    --appear: 0.35s;
+    --appear: 0.9s;
   }
 
   .arrive .title > span {
-    --appear: 0.55s;
+    --appear: 1.1s;
   }
 
   .arrive .lead {
-    --appear: 0.75s;
+    --appear: 1.3s;
   }
 
   .skyArrive {
@@ -345,11 +349,43 @@
       0px,
       calc((100svh - var(--header-height)) / 2 - var(--hero-top) - var(--hero-half))
     );
-    animation: hero-sky 2.55s both;
+    animation: hero-sky 3s both;
+  }
+
+  .skyArrive > .floater {
+    animation: hero-part 1.15s both;
+  }
+
+  .skyArrive > .floater-heroA {
+    --part: calc(50vw - 1.75rem - max(4rem, 50vw - 33rem) - var(--size) / 2);
+  }
+
+  .skyArrive > .floater-heroB {
+    --part: calc(1.75rem + var(--size) / 2 - 30rem);
+  }
+
+  @media (max-width: 64rem) {
+    .skyArrive > .floater-heroA {
+      --part: calc(50vw - 1.25rem - var(--space-5) - var(--size) / 2);
+    }
+
+    .skyArrive > .floater-heroB {
+      --part: calc(1.25rem + var(--space-5) + var(--size) / 2 - 50vw);
+    }
+  }
+
+  /* Where the planets also rise with the scroll, that stays theirs beside the parting. */
+  @supports (animation-timeline: view()) {
+    .skyArrive > .floater {
+      animation:
+        floater-lift linear both,
+        hero-part 1.15s both;
+      animation-timeline: view(), auto;
+    }
   }
 
   .rise {
-    animation: hero-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
+    animation: hero-rise 1.05s cubic-bezier(0.22, 1, 0.36, 1) 2.4s both;
   }
 
   html[data-language-pending] .arrive,
@@ -358,18 +394,19 @@
   html[data-language-pending] .arrive .title > span,
   html[data-language-pending] .arrive .lead,
   html[data-language-pending] .skyArrive,
+  html[data-language-pending] .skyArrive > .floater,
   html[data-language-pending] .rise {
     animation-play-state: paused;
   }
 }
 
-/* The promise stays in the middle while its lines come, then goes up. */
+/* The promise stays in the middle while the planets part and its lines come, then goes up. */
 @keyframes hero-arrive {
   from {
     translate: 0 var(--drop);
   }
 
-  66.7% {
+  71.7% {
     translate: 0 var(--drop);
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -394,21 +431,21 @@
   }
 }
 
-/* The planets come in a little after the first lines, from a little lower, and go up with them. */
+/* The sky comes out of nothing in the middle of the screen, stays there, and goes up with the
+   promise. */
 @keyframes hero-sky {
   0%,
-  12% {
+  3.3% {
     opacity: 0;
-    translate: 0 calc(var(--drop) + var(--space-8));
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  52% {
-    opacity: 1;
     translate: 0 var(--drop);
   }
 
-  66.7% {
+  15% {
+    opacity: 1;
+  }
+
+  71.7% {
+    opacity: 1;
     translate: 0 var(--drop);
     animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
   }
@@ -416,6 +453,19 @@
   100% {
     opacity: 1;
     translate: 0 0;
+  }
+}
+
+/* A planet, small in the middle with the others, parts to its place and grows to its size. */
+@keyframes hero-part {
+  0%,
+  39% {
+    transform: translateX(var(--part, 0)) scale(0.7);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  100% {
+    transform: none;
   }
 }
 
