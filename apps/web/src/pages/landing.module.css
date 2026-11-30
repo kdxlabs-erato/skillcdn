@@ -1475,12 +1475,14 @@
   box-shadow: 0 0 0.5rem var(--moon, var(--agents-sunset-0));
 }
 
+/* Beside the first line of the title: at the top of the page its lift has already carried it
+   up, so it is set low enough that its orbit keeps clear of the header. */
 .floater-heroA {
   --size: 5.25rem;
   --bob: 10s;
   --sway: 16s;
   --lift: 4rem;
-  top: 15%;
+  top: 28%;
   left: max(4rem, calc(50% - 33rem));
 }
 
