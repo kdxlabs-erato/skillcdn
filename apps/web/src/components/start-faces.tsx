@@ -28,6 +28,22 @@ export const STEP_FACES: Readonly<Record<StartStep, Look>> = {
 const SPARK =
   "M12 1.5c1.1 6.4 4.1 9.4 10.5 10.5C16.1 13.1 13.1 16.1 12 22.5 10.9 16.1 7.9 13.1 1.5 12 7.9 10.9 10.9 7.9 12 1.5Z";
 
+/**
+ * A message as the page's `.bubble` draws one: its corners rounded a little, and the one it is
+ * sent from, `tail` (the bottom right or the bottom left), nearly square.
+ */
+function message(x: number, y: number, w: number, h: number, tail: "right" | "left"): string {
+  const r = 6;
+  const br = tail === "right" ? 1.5 : r;
+  const bl = tail === "left" ? 1.5 : r;
+  return [
+    `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}`,
+    `V${y + h - br}A${br} ${br} 0 0 1 ${x + w - br} ${y + h}`,
+    `H${x + bl}A${bl} ${bl} 0 0 1 ${x} ${y + h - bl}`,
+    `V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`,
+  ].join("");
+}
+
 /** A line of words in a drawing: a bar as tall as a small letter. */
 function Words(props: {
   readonly x: number;
@@ -35,9 +51,7 @@ function Words(props: {
   readonly width: number;
   readonly fill: string;
 }) {
-  return (
-    <rect x={props.x} y={props.y} width={props.width} height="3.4" rx="1.7" fill={props.fill} />
-  );
+  return <rect x={props.x} y={props.y} width={props.width} height="3.4" rx="1" fill={props.fill} />;
 }
 
 /**
@@ -57,33 +71,33 @@ export function StartShapes() {
           <stop offset="1" className={styles.sentTo} />
         </linearGradient>
         <clipPath id="start-tile">
-          <rect x="62" y="46" width="12" height="12" rx="3" />
+          <rect x="62" y="46" width="12" height="12" rx="2.4" />
         </clipPath>
       </defs>
       <symbol id="start-skill" viewBox="0 0 100 100">
-        <rect x="38" y="20" width="44" height="20" rx="10" fill="url(#start-sent)" />
+        <path d={message(38, 20, 44, 20, "right")} fill="url(#start-sent)" />
         <Words x={46} y={28.3} width={22} fill="var(--color-accent-contrast)" />
-        <rect x="18" y="48" width="50" height="28" rx="12" fill="var(--console-sheet-hover)" />
+        <path d={message(18, 48, 50, 28, "left")} fill="var(--console-sheet-hover)" />
         <Words x={27} y={57} width={32} fill="var(--console-neutral)" />
         <Words x={27} y={64} width={20} fill="var(--console-neutral)" />
         <path d={SPARK} transform="translate(59 39) scale(0.58)" className={styles.spark} />
       </symbol>
       <symbol id="start-board" viewBox="0 0 100 100">
         {/* Where the card stood in its column, left pale while it is lifted. */}
-        <rect x="20" y="40" width="54" height="34" rx="9" className={styles.place} />
+        <rect x="20" y="40" width="54" height="34" rx="5" className={styles.place} />
         <g transform="rotate(-6 50 50)" className={styles.carried}>
-          <rect x="26" y="30" width="54" height="34" rx="9" fill="var(--console-sheet-hover)" />
-          <rect x="33" y="38" width="28" height="4.4" rx="2.2" fill="var(--console-text)" />
+          <rect x="26" y="30" width="54" height="34" rx="5" fill="var(--console-sheet-hover)" />
+          <rect x="33" y="38" width="28" height="4.4" rx="1.2" fill="var(--console-text)" />
           <rect
             x="33"
             y="49"
             width="14"
             height="7"
-            rx="3.5"
+            rx="2"
             fill="var(--console-category-marketing)"
           />
-          <rect x="49" y="49" width="10" height="7" rx="3.5" fill="var(--console-neutral)" />
-          <rect x="62" y="46" width="12" height="12" rx="3" fill="var(--agents-tile)" />
+          <rect x="49" y="49" width="10" height="7" rx="2" fill="var(--console-neutral)" />
+          <rect x="62" y="46" width="12" height="12" rx="2.4" fill="var(--agents-tile)" />
           <g className={toneClass("violet")} clipPath="url(#start-tile)">
             <use href="#agents-planet-0" x="60" y="44" width="16" height="16" />
           </g>
