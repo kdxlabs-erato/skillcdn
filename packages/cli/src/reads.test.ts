@@ -91,8 +91,9 @@ describe("the reads of a directory", () => {
     });
     const told = await run(["skills", root]);
     expect(told.code).toBe(0);
+    // What reads the page is a line to run, in the pack as it was given: no full stop follows it.
     expect(told.out).toContain(
-      "Start here, before a task: skillcdn file guide/finding-a-skill.md.\nManifest: skillcdn file SKILLCDN.md",
+      `Start here, before a task: skillcdn file ${root} guide/finding-a-skill.md\nManifest: skillcdn file ${root} SKILLCDN.md for the pack's metadata and rules.\n`,
     );
     expect(told.out).not.toContain("Optional overview");
     // The page is served because the manifest names it, under no directory of documents.
