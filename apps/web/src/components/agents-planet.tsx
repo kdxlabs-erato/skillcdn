@@ -5,7 +5,7 @@ import { cx } from "./ui.js";
 // as the reference console draws the avatar of an agent account (skillcdn/console, its
 // `avatar.ts`, set 1): the lighter tone left of the middle, the next darker right of it. The four
 // are four of that set's planets, a disc each, chosen for few marks and one thing beside it at
-// most: wavy bands under a ring, straight bands, day and night with a sparkle, and tilted bands
+// most: wavy bands under a ring, straight bands, craters with a sparkle, and tilted bands
 // with a moon. Each is drawn once as a symbol and shown wherever it is needed; the colours are the
 // tones of whatever shows it (`--t0` to `--t4`, and `--a0`, `--a1` for what stands beside it), so
 // one shape has many faces.
@@ -69,9 +69,15 @@ function Surface(props: { readonly kind: PlanetKind; readonly by: number }) {
     case 2:
       return (
         <>
-          <rect x="20" y="20" width="60" height="60" fill={tone(by)} />
-          <circle cx="64" cy="40" r="27" fill={tone(1 + by)} />
-          <circle cx="70" cy="34" r="10" fill={tone(2 + by)} />
+          <rect x="20" y="20" width="60" height="60" fill={tone(1 + by)} />
+          <circle cx="38" cy="40" r="6.2" fill={tone(2 + by)} />
+          <circle cx="38" cy="40" r="3" fill={tone(3 + by)} />
+          <circle cx="63" cy="45" r="4.6" fill={tone(2 + by)} />
+          <circle cx="42" cy="63" r="5.2" fill={tone(2 + by)} />
+          <rect x="53" y="31" width="3.4" height="3.4" rx="0.4" fill={tone(2 + by)} />
+          <rect x="30" y="54" width="3" height="3" rx="0.4" fill={tone(2 + by)} />
+          <rect x="58" y="57" width="3" height="3" rx="0.4" fill={tone(2 + by)} />
+          <circle cx="50" cy="80" r="7.5" fill={tone(2 + by)} />
         </>
       );
     case 3:
