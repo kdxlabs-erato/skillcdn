@@ -35,7 +35,8 @@ import { cx } from "./ui.js";
 // on the console's own light ground, and hidden from assistive technology with one paragraph
 // that says what they show. What moves and when is the score (`agents-score.ts`); this places the
 // parts, measures them and hands the score to the browser, which plays it on its own, pass after
-// pass, only while the stage is on screen. Under reduced motion it stands on one moment.
+// pass, only while the stage is on screen and from when it begins to come in. Under reduced
+// motion it stands on one moment.
 
 type Words = ReturnType<typeof useI18n>["t"]["landing"]["agents"]["scene"];
 
@@ -649,12 +650,42 @@ function measure(stage: HTMLElement): Geometry {
   };
 }
 
+/** When an animation is past its delay, looked at again when it should be: one paused waits. */
+function begun(animation: Animation): Promise<void> {
+  return new Promise((resolve) => {
+    const look = () => {
+      const timing = animation.effect?.getComputedTiming();
+      const local = timing?.localTime;
+      const left = Number(timing?.delay ?? 0) - Number(local ?? 0);
+      if (local === null || local === undefined || !(left > 0)) resolve();
+      else setTimeout(look, left);
+    };
+    look();
+  });
+}
+
 /**
- * Plays the score on the stage while it is on screen. The stage is measured and the animations
- * are made once it comes near, and again whenever its size changes, from the moment the scene
- * had reached; what the stylesheet animates by itself stops and goes with them. A part's animation
- * ends with the part's last move, so that the compositor has it alone while it runs and nobody has
- * it after; a clock of the length of a pass begins them all again.
+ * When whatever brings the stage in begins to move it: the animations of the elements around it
+ * that end, such as the first screen's coming in (`.rise`), once past their delay, so that the
+ * scene plays as it comes. Where nothing brings it in, at once.
+ */
+function coming(stage: HTMLElement): Promise<unknown> {
+  const waits: Promise<void>[] = [];
+  for (let around = stage.parentElement; around !== null; around = around.parentElement) {
+    for (const animation of around.getAnimations?.() ?? []) {
+      const end = animation.effect?.getComputedTiming().endTime;
+      if (typeof end === "number" && Number.isFinite(end)) waits.push(begun(animation));
+    }
+  }
+  return Promise.all(waits);
+}
+
+/**
+ * Plays the score on the stage while it is on screen, once it has begun to come in. The stage is measured
+ * and the animations are made once it comes near, and again whenever its size changes, from the
+ * moment the scene had reached; what the stylesheet animates by itself stops and goes with them.
+ * A part's animation ends with the part's last move, so that the compositor has it alone while it
+ * runs and nobody has it after; a clock of the length of a pass begins them all again.
  */
 function useScore(ref: RefObject<HTMLDivElement | null>): void {
   useEffect(() => {
@@ -664,12 +695,15 @@ function useScore(ref: RefObject<HTMLDivElement | null>): void {
     let animations: Animation[] = [];
     let clock: Animation | undefined;
     let seen = false;
+    let arrived = false;
+    let gone = false;
     /** How wide the stage was when it was last measured; nothing before it was near. */
     let width: number | undefined;
     let reached = 0;
 
     const run = () => {
-      stage.dataset.play = seen && !still.matches ? "on" : "off";
+      const playing = seen && arrived;
+      stage.dataset.play = playing && !still.matches ? "on" : "off";
       // All of them from one moment, the clock's, so that they are together to the millisecond.
       // Not `play`, which would begin one again that is over for this pass.
       const began = Number(document.timeline.currentTime) - Number(clock?.currentTime ?? 0);
@@ -677,7 +711,7 @@ function useScore(ref: RefObject<HTMLDivElement | null>): void {
         if (still.matches) {
           animation.pause();
           animation.currentTime = STILL_MS;
-        } else if (seen) {
+        } else if (playing) {
           animation.startTime = began;
         } else {
           animation.pause();
@@ -738,9 +772,13 @@ function useScore(ref: RefObject<HTMLDivElement | null>): void {
     });
     sizes.observe(stage);
     // The words are measured again once the faces they are set in are here.
-    let gone = false;
     document.fonts.ready.then(() => {
       if (!gone && width !== undefined) make();
+    });
+    void coming(stage).then(() => {
+      if (gone) return;
+      arrived = true;
+      run();
     });
     still.addEventListener("change", run);
     return () => {

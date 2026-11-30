@@ -345,7 +345,8 @@ export function LandingPage(props: { readonly origin: string }) {
         <Floater at="heroB" />
         <Twinkle at="heroA" />
         <Twinkle at="heroB" />
-        <Container>
+        {/* Where the scene follows, the promise comes in alone first and makes room for it. */}
+        <Container className={cx(shows("agents") && styles.arrive)}>
           <p className={styles.eyebrow}>{copy.eyebrow}</p>
           <h1 className={styles.title}>
             {copy.title}
@@ -360,7 +361,7 @@ export function LandingPage(props: { readonly origin: string }) {
       </section>
 
       {shows("agents") && (
-        <section id="agents" className={styles.agents}>
+        <section id="agents" className={cx(styles.agents, styles.rise)}>
           <div className={styles.agentsStage}>
             {/* Remounted per language, since what is typed and where lines break is measured. */}
             <AgentsStage key={language} />
