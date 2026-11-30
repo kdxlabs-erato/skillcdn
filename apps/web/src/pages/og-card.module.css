@@ -90,12 +90,12 @@
   --halo: var(--agents-violet-2);
 }
 
-.halo-sunset {
-  --halo: var(--agents-sunset-2);
+.halo-peach {
+  --halo: var(--agents-peach-2);
 }
 
-.halo-mint {
-  --halo: var(--agents-mint-1);
+.halo-aqua {
+  --halo: var(--agents-aqua-2);
 }
 
 .planet {

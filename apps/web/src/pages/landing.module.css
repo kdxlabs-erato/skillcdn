@@ -1489,7 +1489,7 @@
   --bob: 8s;
   --sway: 12s;
   --delay: -3s;
-  --halo: var(--agents-ocean-2);
+  --halo: var(--agents-indigo-1);
   --lift: 3rem;
   top: 44%;
   right: calc(50% - 30rem);
@@ -1504,7 +1504,7 @@
   --size: 3.75rem;
   --delay: -2s;
   --lift: 0.75rem;
-  --halo: var(--agents-sunset-2);
+  --halo: var(--agents-peach-2);
   top: -3.5rem;
   right: 0;
 }
@@ -1526,7 +1526,7 @@
   --bob: 10s;
   --delay: -1s;
   --lift: 3.5rem;
-  --halo: var(--agents-ocean-2);
+  --halo: var(--agents-indigo-1);
   bottom: calc(var(--space-9) + 1.5rem);
   left: calc(50% - 27rem);
 }

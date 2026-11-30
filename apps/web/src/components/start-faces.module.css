@@ -52,10 +52,6 @@
   stop-color: color-mix(in srgb, var(--color-accent-solid) 62%, var(--agents-violet-3));
 }
 
-.faint {
-  opacity: 0.5;
-}
-
 /* The spark of the front page's scene, with its light. A length in a drawing is in the drawing's
    own units, a hundredth of the face. */
 .spark {
@@ -63,19 +59,14 @@
   filter: drop-shadow(0 0 var(--space-1) var(--agents-butter-1));
 }
 
-/* The card in hand and the hand, lifted off the page as the board's are; where it stood, pale. */
+/* The card lifted off the page as the board's are; where it stood, pale. */
 .place {
   fill: var(--console-sheet-hover);
   opacity: 0.22;
 }
 
-.carried,
-.hand {
+.carried {
   filter: var(--console-hand-shadow);
-}
-
-.hand {
-  fill: var(--console-hand-fill);
 }
 
 .crowd > span:nth-child(1) {
@@ -98,8 +89,8 @@
   --halo: var(--color-accent-solid);
 }
 
-.halo-ocean {
-  --halo: var(--agents-ocean-2);
+.halo-indigo {
+  --halo: var(--agents-indigo-1);
 }
 
 .halo-violet {

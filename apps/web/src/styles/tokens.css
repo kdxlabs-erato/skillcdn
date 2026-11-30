@@ -662,8 +662,27 @@
   --agents-rose-2: #ff8fb3;
   --agents-rose-3: #ff5c8a;
   --agents-rose-4: #d6336c;
+  --agents-peach-0: #ffe3d3;
+  --agents-peach-1: #ffc4a8;
+  --agents-peach-2: #ff9f80;
+  --agents-peach-3: #f2735a;
+  --agents-peach-4: #d9533f;
+  --agents-aqua-0: #d8fbff;
+  --agents-aqua-1: #a6f0ff;
+  --agents-aqua-2: #5fd0f0;
+  --agents-aqua-3: #2aa7d6;
+  --agents-aqua-4: #1b7bb3;
+  --agents-indigo-0: #9cb8ff;
+  --agents-indigo-1: #6f8cf5;
+  --agents-indigo-2: #4f5fe0;
+  --agents-indigo-3: #3a3fb8;
+  --agents-indigo-4: #2a2f99;
+  /* What stands beside a planet is drawn in the ramp its own goes with, as the console pairs
+     them: the two tones of each that the accents use. */
   --agents-butter-0: #ffe08a;
   --agents-butter-1: #ffc25c;
+  --agents-teal-0: #7fe3d3;
+  --agents-teal-1: #3fc4b3;
   /* The ground of an avatar, and the faint squares strewn over it and over the stage. */
   --agents-tile: #51525c;
   --agents-square-0: #ffd95a;

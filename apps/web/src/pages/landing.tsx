@@ -190,10 +190,10 @@ function useStepsPlay() {
 /** Where on the page a planet floats, which planet it is, and whether a moon goes round it. */
 const FLOATERS = {
   heroA: [0, "violet", true],
-  heroB: [3, "ocean", false],
-  showcase: [1, "sunset", false],
+  heroB: [3, "indigo", false],
+  showcase: [1, "peach", false],
   console: [3, "rose", false],
-  faq: [2, "ocean", false],
+  faq: [2, "indigo", false],
   ctaA: [1, "violet", true],
 } as const satisfies Record<string, readonly [PlanetKind, PlanetTone, boolean]>;
 

@@ -181,34 +181,34 @@
   --a1: var(--agents-butter-1);
 }
 
-.tone-sunset {
-  --t0: var(--agents-sunset-0);
-  --t1: var(--agents-sunset-1);
-  --t2: var(--agents-sunset-2);
-  --t3: var(--agents-sunset-3);
-  --t4: var(--agents-sunset-4);
-  --a0: var(--agents-violet-1);
-  --a1: var(--agents-violet-2);
+.tone-peach {
+  --t0: var(--agents-peach-0);
+  --t1: var(--agents-peach-1);
+  --t2: var(--agents-peach-2);
+  --t3: var(--agents-peach-3);
+  --t4: var(--agents-peach-4);
+  --a0: var(--agents-teal-0);
+  --a1: var(--agents-teal-1);
 }
 
-.tone-mint {
-  --t0: var(--agents-mint-0);
-  --t1: var(--agents-mint-1);
-  --t2: var(--agents-mint-2);
-  --t3: var(--agents-mint-3);
-  --t4: var(--agents-mint-4);
-  --a0: var(--agents-sunset-0);
-  --a1: var(--agents-sunset-1);
+.tone-aqua {
+  --t0: var(--agents-aqua-0);
+  --t1: var(--agents-aqua-1);
+  --t2: var(--agents-aqua-2);
+  --t3: var(--agents-aqua-3);
+  --t4: var(--agents-aqua-4);
+  --a0: var(--agents-rose-1);
+  --a1: var(--agents-rose-2);
 }
 
-.tone-ocean {
-  --t0: var(--agents-ocean-0);
-  --t1: var(--agents-ocean-1);
-  --t2: var(--agents-ocean-2);
-  --t3: var(--agents-ocean-3);
-  --t4: var(--agents-ocean-4);
-  --a0: var(--agents-sunset-0);
-  --a1: var(--agents-sunset-1);
+.tone-indigo {
+  --t0: var(--agents-indigo-0);
+  --t1: var(--agents-indigo-1);
+  --t2: var(--agents-indigo-2);
+  --t3: var(--agents-indigo-3);
+  --t4: var(--agents-indigo-4);
+  --a0: var(--agents-butter-0);
+  --a1: var(--agents-butter-1);
 }
 
 .tone-rose {

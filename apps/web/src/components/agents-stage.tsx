@@ -42,39 +42,39 @@ type Words = ReturnType<typeof useI18n>["t"]["landing"]["agents"]["scene"];
 /** The planet of each agent: its shape and its ramp. */
 const LOOKS: readonly { readonly kind: PlanetKind; readonly tone: PlanetTone }[] = [
   { kind: 0, tone: "violet" },
-  { kind: 1, tone: "sunset" },
-  { kind: 2, tone: "mint" },
-  { kind: 3, tone: "ocean" },
+  { kind: 1, tone: "peach" },
+  { kind: 2, tone: "aqua" },
+  { kind: 3, tone: "indigo" },
 ];
 /** The faces that roll past before one stands, for each place of the form. */
 const ROLLS: readonly (readonly { readonly kind: PlanetKind; readonly tone: PlanetTone }[])[] = [
   [
     { kind: 2, tone: "rose" },
-    { kind: 3, tone: "sunset" },
-    { kind: 1, tone: "ocean" },
-    { kind: 0, tone: "mint" },
+    { kind: 3, tone: "peach" },
+    { kind: 1, tone: "indigo" },
+    { kind: 0, tone: "aqua" },
   ],
   [
-    { kind: 3, tone: "mint" },
-    { kind: 0, tone: "ocean" },
+    { kind: 3, tone: "aqua" },
+    { kind: 0, tone: "indigo" },
     { kind: 2, tone: "violet" },
     { kind: 3, tone: "rose" },
   ],
   [
     { kind: 1, tone: "violet" },
-    { kind: 2, tone: "sunset" },
+    { kind: 2, tone: "peach" },
     { kind: 0, tone: "rose" },
-    { kind: 1, tone: "mint" },
+    { kind: 1, tone: "aqua" },
   ],
   [
-    { kind: 0, tone: "sunset" },
+    { kind: 0, tone: "peach" },
     { kind: 1, tone: "rose" },
     { kind: 3, tone: "violet" },
-    { kind: 2, tone: "ocean" },
+    { kind: 2, tone: "indigo" },
   ],
 ];
 
-const lookOf = (agent: number) => LOOKS[agent] ?? { kind: 3 as const, tone: "ocean" as const };
+const lookOf = (agent: number) => LOOKS[agent] ?? { kind: 3 as const, tone: "indigo" as const };
 
 /** Text whose mentions stand out, as the messenger has them. */
 function Mentions(props: { readonly text: string }) {

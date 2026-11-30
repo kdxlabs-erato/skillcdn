@@ -37,10 +37,10 @@ const OPEN_STATES: readonly DemoTaskState[] = ["idea", "ready", "in_progress", "
  */
 export const WORKERS: Readonly<Record<DemoCategory, readonly [PlanetKind, PlanetTone]>> = {
   marketing: [0, "violet"],
-  design: [1, "sunset"],
-  engineering: [2, "mint"],
-  product: [3, "ocean"],
-  operations: [3, "ocean"],
+  design: [1, "peach"],
+  engineering: [2, "aqua"],
+  product: [3, "indigo"],
+  operations: [3, "indigo"],
 };
 
 /** How far a mouse travels before a pressed card comes loose. */

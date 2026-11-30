@@ -24,7 +24,7 @@ const AGENTS = ["claudeCode", "codex"] as const;
 
 /** The planets adrift beside the question: the two of the front page's first screen. */
 const DRIFT_A: Look = [[0, "violet"]];
-const DRIFT_B: Look = [[3, "ocean"]];
+const DRIFT_B: Look = [[3, "indigo"]];
 
 /** The marks of the moves of a step: what to connect, what to say, and what comes then. */
 function MoveIcon(props: { readonly kind: "connect" | "say" | "next" }) {

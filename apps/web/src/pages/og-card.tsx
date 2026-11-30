@@ -20,8 +20,8 @@ const TEAM: readonly {
   readonly doing: number;
 }[] = [
   { kind: 0, tone: "violet", doing: 5 },
-  { kind: 1, tone: "sunset", doing: 4 },
-  { kind: 2, tone: "mint", doing: 6 },
+  { kind: 1, tone: "peach", doing: 4 },
+  { kind: 2, tone: "aqua", doing: 6 },
 ];
 
 // Development-only source for the 1200 x 630 social-preview images in public/og/. It shows what
