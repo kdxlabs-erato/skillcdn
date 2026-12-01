@@ -5,6 +5,8 @@ import { renderSkillSections } from "../skill-document.js";
 import {
   BROWSE_DESCRIPTION_MAX_LENGTH,
   compactSummary,
+  SEARCH_BRIEF_DESCRIPTION_MAX_LENGTH,
+  SEARCH_BRIEF_MATCHING_FILES,
   SEARCH_DESCRIPTION_MAX_LENGTH,
 } from "./response-budget.js";
 import type {
@@ -55,6 +57,24 @@ export interface ToolWords {
    * the listing. It only makes the sentence.
    */
   readonly pageNext?: ((cursor: string) => string) | undefined;
+  /**
+   * The line that loads a skill a search found, where a reader runs a line and no description
+   * of a tool has told it of the `load` read: the command, whole but for the path, which stands
+   * in it as `<its path>`. A search that found a skill says the next step with it once, after
+   * its results (ADR-0136). It is the line alone; without it nothing is said.
+   */
+  readonly loadFound?: string | undefined;
+}
+
+/** How a search is printed (ADR-0136). */
+export interface FindRendering {
+  /**
+   * Everything the search knows of a result: its description as far as
+   * `SEARCH_DESCRIPTION_MAX_LENGTH`, and a skill's matching files a line each with their
+   * titles. Without it a result says what choosing needs: the start of the description and the
+   * matching files on one line. A listing, which has no words, is always printed in full.
+   */
+  readonly full?: boolean | undefined;
 }
 
 /** The tools as the MCP endpoint names them (docs/specs/tools.md). */
@@ -443,19 +463,40 @@ export function renderDiagnostics(
   return `Index diagnostics${total > shown ? ` (${shown} of ${total})` : ""}:\n${lines.join("\n")}`;
 }
 
-function renderFindItem(item: FindItem, number: number): string {
-  const [first, ...rest] = findItemLines(item);
+function renderFindItem(item: FindItem, number: number, full: boolean): string {
+  const [first, ...rest] = findItemLines(item, full);
   return [`${number}. ${first}`, ...rest].join("\n");
 }
 
-/** The lines of one item of a search: what it is, on the first line, then what is said of it, indented. */
-function findItemLines(item: FindItem): string[] {
+/**
+ * A skill's matching files on one line, as a search names them by default (ADR-0136): the
+ * first few by their paths from the skill's own folder, which the line above names, and the
+ * count of the rest. That a file matched says why the skill is here when its description does
+ * not; which file it is and what it is called are the skill's to say once it is loaded.
+ */
+function matchingFilesLine(item: Extract<FindItem, { kind: "skill" }>): string {
+  const prefix = item.directory.length === 0 ? "" : `${item.directory}/`;
+  const named = item.files
+    .slice(0, SEARCH_BRIEF_MATCHING_FILES)
+    .map((file) => (file.path.startsWith(prefix) ? file.path.slice(prefix.length) : file.path));
+  const more = item.files.length - named.length + item.moreFiles;
+  return `   Matching files in its folder: ${named.join(", ")}${more > 0 ? ` (${more} more)` : ""}`;
+}
+
+/**
+ * The lines of one item of a search: what it is, on the first line, then what is said of it,
+ * indented. In full, everything the search knows of it; else what choosing needs (ADR-0136).
+ */
+function findItemLines(item: FindItem, full: boolean): string[] {
+  const described = full ? SEARCH_DESCRIPTION_MAX_LENGTH : SEARCH_BRIEF_DESCRIPTION_MAX_LENGTH;
   if (item.kind === "skill") {
     const lines = [
       `skill: ${item.name} (${item.directory.length === 0 ? "SKILL.md" : `${item.directory}/SKILL.md`})${describedOnlyNote(item)}`,
-      `   ${compactSummary(item.description, SEARCH_DESCRIPTION_MAX_LENGTH)}`,
+      `   ${compactSummary(item.description, described)}`,
     ];
-    if (item.files.length > 0) {
+    if (item.files.length > 0 && !full) {
+      lines.push(matchingFilesLine(item));
+    } else if (item.files.length > 0) {
       lines.push("   Matching files:");
       for (const file of item.files) {
         lines.push(
@@ -478,7 +519,7 @@ function findItemLines(item: FindItem): string[] {
     item.derived === true ? " (made from other documents: quote what it points to)" : "";
   const lines = [`document: ${item.path}${title}${overview}${derived}`];
   if (item.summary !== undefined) {
-    lines.push(`   ${compactSummary(item.summary, SEARCH_DESCRIPTION_MAX_LENGTH)}`);
+    lines.push(`   ${compactSummary(item.summary, described)}`);
   }
   if (item.skillDirectory !== undefined) {
     lines.push(
@@ -523,7 +564,7 @@ export function renderHubResult(result: HubResult, origin?: string, words?: Tool
     ]);
   }
   const items = result.items.map((found, index) => {
-    const [first, ...rest] = findItemLines(found.item);
+    const [first, ...rest] = findItemLines(found.item, true);
     return [`${index + 1}. ${formatAddress(found.address)}`, `   ${first}`, ...rest].join("\n");
   });
   const hasSections = result.items.some(
@@ -609,7 +650,19 @@ function narrowedTo(result: Pick<FindResult, "mount" | "path">): string {
     : `under ${result.path}/ `;
 }
 
-export function renderFindResult(result: FindResult, words: ToolWords = MCP_TOOL_WORDS): string {
+/**
+ * A listing or the results of a search inside a mount, as one text for the model. A search says
+ * of each result what choosing needs, unless `rendering` asks for everything; where `words`
+ * carries the line that loads a skill, it says the next step once after the results (ADR-0136).
+ */
+export function renderFindResult(
+  result: FindResult,
+  words: ToolWords = MCP_TOOL_WORDS,
+  rendering: FindRendering = {},
+): string {
+  // A listing is the read that says every skill with its description: it has no words to
+  // choose by, so nothing of it is left out.
+  const full = rendering.full === true || result.query === undefined;
   const folder = narrowedTo(result);
   const where = `${folder}in ${describeMount(result.mount)}`;
   const count = result.items.length;
@@ -650,10 +703,19 @@ export function renderFindResult(result: FindResult, words: ToolWords = MCP_TOOL
     heading = `${count} result${count === 1 ? "" : "s"} for ${JSON.stringify(result.query)} ${where}:`;
   }
 
-  const items = result.items.map((item, index) => renderFindItem(item, index + 1));
+  const items = result.items.map((item, index) => renderFindItem(item, index + 1, full));
   const hasSections = result.items.some(
     (item) => item.kind === "document" && item.sections !== undefined && item.sections.length > 0,
   );
+  // The next step, said once where a search found a skill and its reader runs a line: the
+  // load, or going on without a skill, since a search answers with the nearest it has whether
+  // or not one fits.
+  const next =
+    words.loadFound !== undefined &&
+    result.query !== undefined &&
+    result.items.some((item) => item.kind === "skill")
+      ? `Load the one that fits, or go on without one where none does: ${words.loadFound}`
+      : undefined;
   // A listing, and a search that found nothing, say in full what could not be read: it may be
   // the very skill that is missing. Among results, one line is enough.
   const diagnostics = renderDiagnostics(
@@ -665,6 +727,7 @@ export function renderFindResult(result: FindResult, words: ToolWords = MCP_TOOL
   return joinSections([
     heading,
     items.join("\n"),
+    next,
     hasSections
       ? `A section is read with ${words.read}: the path, its offset and its limit.`
       : undefined,

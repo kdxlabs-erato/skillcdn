@@ -175,7 +175,7 @@ const TABLE = {
     group: "read",
     takes: "[<pack>] <words...>",
     summary: "What the words find in the pack.",
-    options: ["as", "url", "json", "cursor", "limit", "path"],
+    options: ["as", "url", "json", "cursor", "limit", "path", "full"],
   },
   browse: {
     group: "read",
@@ -394,13 +394,15 @@ before the folder does ends with the command that reads the next, with its --cur
 
 ${READ_OPTIONS}
 `,
-  find: `usage: skillcdn find [<pack>] <words...> [--path <folder>] [--cursor <cursor>] [--limit <n>] [--url <origin>] [--as <address>] [--json]
+  find: `usage: skillcdn find [<pack>] <words...> [--path <folder>] [--full] [--cursor <cursor>] [--limit <n>] [--url <origin>] [--as <address>] [--json]
 
 What the words find, as search_repo does: words are matched in the language the pack is written
 in, usually English, and meaning as well where a deployment offers it, or where EMBEDDINGS_URL
 and EMBEDDINGS_MODEL name an embeddings server for a directory (skillcdn help serve says how);
 a skill comes with the files of it that matched, in order of relevance, and skills outrank
-documents. --path keeps the search to a folder. A page of ${FIND_DEFAULT_LIMIT}
+documents. A result says what choosing needs: the start of its description, and the next step
+once after them; --full prints each description as far as the search keeps it and a matching
+file a line. --path keeps the search to a folder. A page of ${FIND_DEFAULT_LIMIT}
 results unless --limit says otherwise (up to ${FIND_MAX_LIMIT}), and of fewer where they would not print
 within ${COMMAND_OUTPUT_MAX_BYTES} bytes; a page that ends before the results do ends with the command that
 reads the next, with its --cursor.
@@ -635,6 +637,7 @@ const OPTIONS = {
   out: { type: "string" },
   grep: { type: "string" },
   references: { type: "boolean" },
+  full: { type: "boolean" },
   offline: { type: "boolean" },
   folder: { type: "string" },
   write: { type: "string", multiple: true },
@@ -1155,6 +1158,7 @@ async function readCommand(
     read: PackRead;
     nextPart?: (cursor: string) => string;
     browseFolder?: (path: string) => string;
+    loadFound?: string;
   } => {
     const [argument, ...more] = positionals;
     switch (command) {
@@ -1197,6 +1201,7 @@ async function readCommand(
             path: values.path,
             cursor: values.cursor,
             limit: values.limit,
+            full: values.full,
           },
           nextPart: (cursor) =>
             [
@@ -1207,11 +1212,19 @@ async function readCommand(
               ...(values.path === undefined ? [] : ["--path", values.path]),
               ...origin,
               ...sized,
+              ...(values.full === true ? ["--full"] : []),
               "--cursor",
               cursor,
             ]
               .map(shellWord)
               .join(" "),
+          // A skill the search found is loaded from the pack as it was given and where it is
+          // read; its path is the one the result names.
+          loadFound: [
+            ...["skillcdn", "skill", ...named].map(shellWord),
+            "<its path>",
+            ...origin.map(shellWord),
+          ].join(" "),
         };
       case "skill": {
         if (more.length > 0 || (argument === undefined && skillPath === undefined)) {
@@ -1269,6 +1282,7 @@ async function readCommand(
     json,
     nextPart: asked.nextPart,
     browseFolder: asked.browseFolder,
+    loadFound: asked.loadFound,
   });
   if (output.holds !== undefined) {
     // What a data read made goes to the output, or to the file `--out` names.
